@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | M Faheema Taj</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://jquery.com"></script>
+</head>
+<body>
+    <nav class="navbar">
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="resume.html" class="active">Resume</a>
+            <a href="biodata.html">Bio-data</a>
+            <button id="themeToggle" class="theme-btn">Dark Mode</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Card -->
+        <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;">
+            <div>
+                <h1 style="font-size: 32px; font-weight: 800;">M FAHEEMA TAJ</h1>
+                <p style="color: var(--text-muted); font-weight: 600;">
+                    faheemataj.m@gmail.com &bull; +91 98765 43210 &bull; Bengaluru, Karnataka
+                </p>
+            </div>
+            <button class="btn-glow no-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <!-- Objective -->
+        <div class="glass-card">
+            <div class="section-heading">Career Objective</div>
+            <p>To secure a challenging position in a growth-oriented technology organization where I can apply my skills in full-stack web development, problem-solving, and software engineering to build user-centric digital products.</p>
+        </div>
+
+        <!-- Education -->
+        <div class="glass-card">
+            <div class="section-heading">Academic Qualifications</div>
+            <div class="edu-timeline">
+                <div class="edu-node">
+                    <span class="badge">2024 – 2028 (Pursuing)</span>
+                    <h3>Bachelor of Engineering (B.E.) in Computer Science</h3>
+                    <p style="color: var(--text-muted);">Visvesvaraya Technological University (VTU) &bull; <strong>CGPA: 8.42</strong></p>
+                </div>
+                <div class="edu-node">
+                    <span class="badge">2022 – 2024</span>
+                    <h3>Pre-University Education (Class XII – PCMCs)</h3>
+                    <p style="color: var(--text-muted);">Karnataka State Board &bull; <strong>Aggregate: 87%</strong></p>
+                </div>
+                <div class="edu-node">
+                    <span class="badge">2021</span>
+                    <h3>Secondary School Leaving Certificate (Class X)</h3>
+                    <p style="color: var(--text-muted);">ICSE Board &bull; <strong>Aggregate: 81.3%</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="glass-card">
+            <div class="section-heading">Technical Skills</div>
+            <div class="skill-row">
+                <div class="skill-top"><span>HTML5, CSS3 & Modern UI Design</span><span>95%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-level="95%"></div></div>
+            </div>
+            <div class="skill-row">
+                <div class="skill-top"><span>JavaScript & jQuery</span><span>88%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-level="88%"></div></div>
+            </div>
+            <div class="skill-row">
+                <div class="skill-top"><span>PHP & MySQL Database</span><span>85%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-level="85%"></div></div>
+            </div>
+            <div class="skill-row">
+                <div class="skill-top"><span> Python & C Programming</span><span>84%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-level="84%"></div></div>
+            </div>
+        </div>
+
+        <!-- Projects with jQuery Filter -->
+        <!-- Certifications & Declaration -->
+        <div class="glass-card">
+            <div class="section-heading">Achievements & Certifications</div>
+            <ul style="margin-left: 20px; margin-bottom: 20px;">
+                <li><strong>NPTEL Certification</strong> in Programming, Data Structures & Algorithms.</li>
+                <li><strong>Cloud Web Hosting Workshop</strong> – Deployed live static and PHP applications.</li>
+                <li><strong>Winner</strong> – College UI/UX Web Design Showcase 2026.</li>
+            </ul>
+
+</div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $(".bar-fill").each(function(){
+                $(this).css("width", $(this).attr("data-level"));
+            });
+
+            $(".tab-btn").click(function(){
+                $(".tab-btn").removeClass("active");
+                $(this).addClass("active");
+                let cat = $(this).attr("data-cat");
+                if(cat === "all") {
+                    $(".proj-item").fadeIn(250);
+                } else {
+                    $(".proj-item").hide();
+                    $('.proj-item[data-cat="' + cat + '"]').fadeIn(250);
+                }
+            });
+
+            $("#themeToggle").click(function(){
+                $("body").toggleClass("dark-mode");
+                $(this).text($("body").hasClass("dark-mode") ? "Light Mode" : "Dark Mode");
+            });
+        });
+    </script>
+</body>
+</html>
